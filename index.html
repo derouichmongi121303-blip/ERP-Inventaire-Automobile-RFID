@@ -1,0 +1,213 @@
+
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ERP – Atelier Automobile</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js"></script>
+</head>
+
+<body>
+
+  <div id="loginScreen" class="login-screen">
+    <form id="loginForm" class="login-card">
+      <div class="brand-mark">🚘</div>
+      <h1>ERP – Atelier Automobile</h1>
+      <p>Connectez-vous pour gérer votre inventaire</p>
+
+      <label>
+        Adresse e-mail
+        <input id="email" type="email" required placeholder="nom@entreprise.tn">
+      </label>
+
+      <label>
+        Mot de passe
+        <input id="password" type="password" required placeholder="••••••••">
+      </label>
+
+      <button class="primary full" type="submit">Se connecter</button>
+      <p id="loginMessage" class="message"></p>
+
+      <small>Le compte doit être créé dans Firebase Authentication.</small>
+    </form>
+  </div>
+
+  <div id="app" class="app hidden">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="car">🚘</span>
+        <span>ERP – Atelier Automobile</span>
+      </div>
+
+      <nav id="mainNav">
+
+        <button class="nav-link active" data-page="dashboard">
+          ⌂ <span>Tableau de bord</span>
+        </button>
+
+        <button class="nav-link" data-page="stock">
+          ⬡ <span>Stock</span>
+        </button>
+
+        <button class="nav-link" data-page="movements">
+          ⇄ <span>Mouvements</span>
+        </button>
+
+        <button class="nav-link" data-page="purchases">
+          🛒 <span>Achats</span>
+        </button>
+
+        <button class="nav-link" data-page="suppliers">
+          🚚 <span>Fournisseurs</span>
+        </button>
+
+        <button class="nav-link" data-page="reports">
+          ▥ <span>Rapports</span>
+        </button>
+
+        <div class="nav-section-label">PILOTAGE INTELLIGENT</div>
+
+        <button class="nav-link" data-page="forecast">
+          ◷ <span>Prévision du stock</span>
+        </button>
+
+        <button class="nav-link" data-page="twin">
+          ▦ <span>Digital Twin</span>
+        </button>
+
+        <button class="nav-link" data-page="assistant">
+          ✦ <span>Assistant intelligent</span>
+        </button>
+
+        <button class="nav-link" data-page="intelligence">
+          ♧ <span>Intelligence fournisseurs</span>
+        </button>
+
+        <button class="nav-link" data-page="traceability">
+          ⌕ <span>Traçabilité</span>
+        </button>
+
+        <div class="nav-section-label">OPÉRATIONS</div>
+
+        <button class="nav-link" data-page="inventory">
+          ▤ <span>Inventaire physique</span>
+        </button>
+
+        <button class="nav-link" data-page="iot">
+          ◉ <span>Supervision IoT</span>
+        </button>
+
+        <button class="nav-link" data-page="exports">
+          ⇩ <span>Exports & QR codes</span>
+        </button>
+
+        <button class="nav-link" data-page="settings">
+          ⚙ <span>Paramètres</span>
+        </button>
+
+      </nav>
+
+      <div class="connection">
+        <i></i> Système connecté
+      </div>
+    </aside>
+
+    <main class="main">
+
+      <header class="topbar">
+
+        <div class="search-wrap">
+          ⌕
+          <input
+            id="globalSearch"
+            placeholder="Rechercher une pièce, une référence..."
+          >
+        </div>
+
+        <div class="user-area">
+
+          <div class="notification-wrap">
+            <button
+              id="notificationBell"
+              class="notification-bell"
+              type="button"
+              aria-label="Ouvrir les notifications"
+              aria-expanded="false"
+            >
+              🔔
+              <span id="notificationCount" class="notification-count" hidden>0</span>
+            </button>
+
+            <div id="notificationPanel" class="notification-panel" hidden></div>
+          </div>
+
+          <span class="avatar" id="userAvatar">U</span>
+
+          <span>
+            <b id="userName">Utilisateur</b>
+            <small id="userRole">Magasinier</small>
+          </span>
+
+          <button id="logoutBtn" class="logout">Déconnexion</button>
+        </div>
+
+      </header>
+
+      <section class="content">
+
+        <div class="page-heading">
+          <div>
+            <h1 id="pageTitle">Bonjour !</h1>
+            <p id="pageSubtitle">
+              Voici un aperçu de votre stock et des mouvements récents.
+            </p>
+          </div>
+
+          <div class="date-label" id="todayLabel"></div>
+        </div>
+
+        <div id="pageContent"></div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <dialog id="editDialog" class="modal">
+    <form id="editForm" method="dialog">
+
+      <div class="modal-head">
+        <h2 id="modalTitle">Ajouter</h2>
+
+        <button type="button" class="icon-btn" id="closeModal">✕</button>
+      </div>
+
+      <div id="modalFields" class="form-grid"></div>
+
+      <div class="modal-actions">
+        <button type="button" class="secondary" id="cancelModal">
+          Annuler
+        </button>
+
+        <button type="submit" class="primary">Enregistrer</button>
+      </div>
+
+      <p id="modalError" class="message"></p>
+
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast"></div>
+
+  <script type="module" src="js/app.js"></script>
+
+</body>
+</html>

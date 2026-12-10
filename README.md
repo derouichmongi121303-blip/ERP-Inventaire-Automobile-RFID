@@ -1,102 +1,149 @@
-# 🚗 ERP – Inventaire Intelligent des Pièces Automobiles
+# ERP – Atelier Automobile
+## Système intelligent de gestion d'inventaire des pièces automobiles
 
-## 📌 Présentation du projet
+### 1. Présentation du projet
 
-Ce projet consiste à développer un système intelligent de gestion d'inventaire des pièces automobiles, combinant une application ERP Web, une technologie RFID, une carte ESP32 et Firebase.
+Ce projet consiste à développer une application ERP Web destinée à faciliter la gestion des stocks et des opérations d'un atelier ou magasin de pièces automobiles.
 
-L'objectif est de moderniser la gestion du stock, de faciliter les opérations d'entrée et de sortie et d'assurer un suivi des mouvements en temps réel.
+L'application utilise Firebase pour centraliser les données et permettre le suivi des opérations d'inventaire.
 
-## 🎯 Objectifs
+Le projet global associe deux parties complémentaires :
 
-- Automatiser la gestion des stocks de pièces automobiles.
-- Identifier les pièces grâce à la technologie RFID.
-- Enregistrer les entrées et sorties de stock.
-- Centraliser les données dans Firebase.
-- Faciliter le suivi des mouvements et la consultation des stocks.
-- Améliorer la traçabilité et la sécurité des opérations.
+- **ERP Web :** interface de gestion et de consultation des données.
+- **Système IoT RFID :** identification des pièces à l'aide d'un lecteur RFID et d'une carte ESP32.
 
-## ⚙️ Technologies utilisées
+### 2. Objectifs
+
+- Centraliser les informations relatives aux pièces automobiles.
+- Faciliter la gestion des entrées et sorties de stock.
+- Assurer le suivi des mouvements.
+- Gérer les fournisseurs et les achats.
+- Organiser les accès selon les rôles des utilisateurs.
+- Améliorer la traçabilité des opérations.
+- Préparer l'intégration avec le système RFID.
+
+### 3. Technologies utilisées
 
 | Technologie | Utilisation |
 |---|---|
-| ESP32 | Unité de contrôle embarquée |
-| RFID RC522 | Identification des pièces et badges |
-| OLED 0.96" | Affichage des informations |
+| HTML5 | Structure de l'interface |
+| CSS3 | Design et mise en page |
+| JavaScript | Fonctionnement de l'application |
+| Firebase Authentication | Authentification des utilisateurs |
 | Firebase Realtime Database | Stockage et synchronisation des données |
-| Firebase Authentication | Authentification |
-| HTML / CSS / JavaScript | Interface ERP Web |
-| Arduino IDE | Programmation de l'ESP32 |
-| Visual Studio Code | Développement de l'application |
+| ESP32 | Contrôle du système RFID |
+| RFID RC522 | Identification des pièces |
 
-## 🏗️ Architecture du système
+### 4. Architecture du projet
 
-Le système est organisé autour de trois composants principaux :
+Le projet Web est organisé de la manière suivante :
 
-1. **Système embarqué :** ESP32, lecteur RFID, écran OLED et boutons Entrée / Sortie.
-2. **Base de données :** Firebase Realtime Database pour centraliser les informations.
-3. **Application ERP Web :** interface de gestion et de consultation des stocks.
+- `index.html` : structure principale de l'application.
+- `css/style.css` : styles graphiques et mise en page.
+- `js/app.js` : logique et fonctionnalités de l'application.
+- `js/firebase-config.js` : configuration de la connexion Firebase.
+- `database.rules.json` : règles de sécurité de la base de données.
+- `README.md` : documentation du projet.
 
-## 🚀 Fonctionnalités
+### 5. Organisation des données Firebase
 
-- Identification RFID des pièces automobiles.
-- Gestion des entrées et sorties de stock.
-- Consultation des quantités disponibles.
-- Historique des mouvements.
-- Gestion des utilisateurs et des rôles.
-- Gestion des fournisseurs et des achats.
-- Tableau de bord de suivi de l'inventaire.
-- Synchronisation des données avec Firebase.
+La base Firebase Realtime Database utilise les principales collections suivantes :
 
-## 👥 Gestion des utilisateurs
+| Nœud | Rôle |
+|---|---|
+| `pieces` | Informations et quantités des pièces |
+| `mouvements` | Historique des entrées et sorties |
+| `fournisseurs` | Informations des fournisseurs |
+| `achats` | Gestion des achats |
+| `users` | Informations et rôles des utilisateurs |
 
-Le système prévoit plusieurs profils :
+### 6. Gestion des utilisateurs
 
-- **Administrateur :** gestion des utilisateurs, des rôles et des paramètres.
+Le système prévoit plusieurs profils d'utilisation :
+
+- **Administrateur :** administration des utilisateurs, des rôles et des paramètres.
 - **Magasinier :** gestion des entrées et sorties de stock.
-- **Technicien :** consultation du stock et opérations autorisées.
-- **Fournisseur :** gestion des informations liées aux approvisionnements.
+- **Technicien :** consultation du stock et demande de pièces.
+- **Responsable de stock :** suivi et contrôle des stocks.
+- **Fournisseur :** participation au suivi des approvisionnements.
 
-## 🔐 Sécurité
+Les autorisations effectives dépendent de la configuration de l'application et des règles Firebase.
 
-Le projet intègre plusieurs mesures de protection :
+### 7. Fonctionnement général
 
-- Séparation des identifiants dans un fichier `secrets.h`.
-- Exclusion des fichiers confidentiels avec `.gitignore`.
-- Utilisation d'un fichier `secrets.example.h` comme modèle de configuration.
-- Authentification Firebase.
-- Communication HTTPS avec certificat racine.
+Le fonctionnement global repose sur les étapes suivantes :
 
-**Important :** ne jamais publier les identifiants réels, les mots de passe ou les clés de compte de service.
+1. L'utilisateur accède à l'application.
+2. Il s'authentifie avec son compte.
+3. Il consulte les informations auxquelles son rôle lui donne accès.
+4. Il effectue les opérations autorisées.
+5. Les données sont enregistrées dans Firebase.
+6. Le système RFID peut transmettre les opérations réalisées à partir des badges et des étiquettes des pièces.
 
-## 📂 Structure du projet
+### 8. Installation et configuration
 
-```text
-ERP-Inventaire-Automobile-RFID/
-│
-├── ERP_RFID_avec_badges_personnelsFinal.ino
-├── firebase_cert.h
-├── secrets.example.h
-├── .gitignore
-└── README.md
-```
+**Prérequis :**
 
-Le fichier `secrets.h` doit être créé localement à partir du modèle `secrets.example.h` et ne doit pas être publié.
+- Visual Studio Code.
+- Un navigateur Web récent.
+- Un projet Firebase.
+- Une application Web Firebase configurée.
+- Les règles de sécurité adaptées aux rôles des utilisateurs.
 
-## 🛠️ Installation et configuration
+**Installation :**
 
-1. Télécharger ou cloner le dépôt GitHub.
-2. Ouvrir le programme ESP32 dans Arduino IDE.
-3. Installer les bibliothèques nécessaires.
-4. Créer le fichier local `secrets.h` à partir de `secrets.example.h`.
-5. Compléter les paramètres Wi-Fi et Firebase.
-6. Configurer les connexions matérielles.
-7. Compiler et téléverser le programme sur l'ESP32.
+1. Télécharger ou cloner le dépôt du projet.
+2. Ouvrir le dossier dans Visual Studio Code.
+3. Vérifier les fichiers HTML, CSS et JavaScript.
+4. Configurer les informations Firebase dans `js/firebase-config.js`.
+5. Vérifier les règles de sécurité dans `database.rules.json`.
+6. Ouvrir `index.html` avec un serveur Web local.
+7. Tester la connexion avec un compte utilisateur autorisé.
 
-## 📈 Résultat attendu
+### 9. Sécurité
 
-Une solution intégrée de gestion intelligente d'inventaire automobile permettant de connecter le matériel RFID à une application ERP Web et à une base de données centralisée.
+La sécurité du système repose notamment sur :
+
+- L'authentification des utilisateurs.
+- La gestion des rôles et des autorisations.
+- Les règles de sécurité Firebase Realtime Database.
+- La protection des identifiants et des fichiers confidentiels.
+- La séparation entre configuration publique et secrets techniques.
+
+**Important :** ne jamais publier de mot de passe, de clé de compte de service Firebase ou de fichier contenant des identifiants privés.
+
+### 10. Intégration avec le système RFID
+
+Le projet global prévoit une communication entre l'application ERP et un dispositif physique composé de :
+
+- ESP32.
+- Lecteur RFID RC522.
+- Étiquettes RFID associées aux pièces.
+- Badges RFID personnels.
+- Écran OLED.
+- Boutons de sélection Entrée et Sortie.
+
+L'objectif est de permettre l'identification des pièces et l'enregistrement des mouvements dans Firebase.
+
+### 11. Évolutions envisagées
+
+Le projet pourra être enrichi par :
+
+- Un tableau de bord analytique.
+- Des alertes de stock minimum.
+- Des rapports et statistiques.
+- Une meilleure traçabilité des opérations.
+- Une intégration avancée du système RFID.
+- Un assistant intelligent pour faciliter l'exploitation des données.
+
+### 12. Conclusion
+
+Ce projet vise à moderniser la gestion d'inventaire automobile en associant une application ERP Web, une base de données centralisée et une solution IoT basée sur RFID et ESP32.
+
+Il constitue une solution évolutive pour améliorer l'organisation, le suivi et la traçabilité des stocks automobiles.
 
 ---
 
-**Projet :** ERP – Inventaire Intelligent des Pièces Automobiles  
-**Technologies principales :** ESP32 • RFID • Firebase • JavaScript
+**Projet :** ERP – Atelier Automobile  
+**Domaine :** Gestion d'inventaire automobile et IoT  
+**Dépôt GitHub :** ERP-Inventaire-Automobile-RFID

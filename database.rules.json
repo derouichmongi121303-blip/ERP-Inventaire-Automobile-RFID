@@ -1,0 +1,51 @@
+
+{
+  "rules": {
+    "pieces": {
+      ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || root.child('users').child(auth.uid).child('role').val() === 'magasinier' || root.child('users').child(auth.uid).child('role').val() === 'technicien' || root.child('users').child(auth.uid).child('role').val() === 'esp32')",
+      ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || root.child('users').child(auth.uid).child('role').val() === 'magasinier' || root.child('users').child(auth.uid).child('role').val() === 'esp32')"
+    },
+    "mouvements": {
+      ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || root.child('users').child(auth.uid).child('role').val() === 'magasinier' || root.child('users').child(auth.uid).child('role').val() === 'technicien')",
+      ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || root.child('users').child(auth.uid).child('role').val() === 'magasinier' || root.child('users').child(auth.uid).child('role').val() === 'esp32')"
+    },
+    "fournisseurs": {
+      ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || root.child('users').child(auth.uid).child('role').val() === 'magasinier')",
+      ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || root.child('users').child(auth.uid).child('role').val() === 'magasinier')"
+    },
+    "achats": {
+      ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || root.child('users').child(auth.uid).child('role').val() === 'magasinier')",
+      ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || root.child('users').child(auth.uid).child('role').val() === 'magasinier')"
+    },
+    "users": {
+      ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin')",
+      ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'admin'",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || root.child('users').child(auth.uid).child('role').val() === 'admin')"
+      }
+    },
+    "portailFournisseurs": {
+      ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || root.child('users').child(auth.uid).child('role').val() === 'magasinier')",
+      ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || root.child('users').child(auth.uid).child('role').val() === 'magasinier')",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid && root.child('users').child(auth.uid).child('role').val() === 'fournisseur'"
+      }
+    },
+    "reponsesFournisseurs": {
+      ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || root.child('users').child(auth.uid).child('role').val() === 'magasinier')",
+      ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || root.child('users').child(auth.uid).child('role').val() === 'magasinier')",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid && root.child('users').child(auth.uid).child('role').val() === 'fournisseur'",
+        ".write": "auth != null && auth.uid === $uid && root.child('users').child(auth.uid).child('role').val() === 'fournisseur'"
+      }
+    },
+    "notificationsAdmin": {
+      ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || root.child('users').child(auth.uid).child('role').val() === 'magasinier')",
+      ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || root.child('users').child(auth.uid).child('role').val() === 'magasinier')",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid && root.child('users').child(auth.uid).child('role').val() === 'fournisseur'",
+        ".write": "auth != null && auth.uid === $uid && root.child('users').child(auth.uid).child('role').val() === 'fournisseur'"
+      }
+    }
+  }
+}
