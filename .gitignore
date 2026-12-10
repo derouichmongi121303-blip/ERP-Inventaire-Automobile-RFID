@@ -1,0 +1,21 @@
+
+# Identifiants et fichiers confidentiels
+secrets.h
+secrets_backup/
+**/secrets.h
+*.json
+*.pem
+*.key
+.env
+.env.*
+
+# Sauvegardes
+*.bak
+*.backup
+
+# Dépendances
+node_modules/
+
+# Fichiers temporaires
+.DS_Store
+Thumbs.db
